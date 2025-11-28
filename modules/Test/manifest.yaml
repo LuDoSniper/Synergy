@@ -1,0 +1,17 @@
+name: test
+display_name: Test
+version: 1.0.0
+description: Description du module test.
+dependencies:
+    - users
+    - media
+default_active: true
+author: "Synergy"
+contributors:
+    - name: "John Doe"
+      email: "john@example.com"
+    - name: "Jane Dev"
+      email: "jane@example.org"
+license: MIT
+category: content
+support: "support@example.com"

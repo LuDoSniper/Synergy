@@ -16,5 +16,25 @@ services:
     App\:
         resource: '../src/'
 
+    App\Modules\:
+        resource: '../modules/'
+
+    App\Core\Module\ModuleScanner:
+        arguments:
+            $moduleBasePath: '%kernel.project_dir%/modules'
+
+    App\Core\Module\ModuleRouteLoader:
+        arguments:
+            $registry: '@App\Core\Module\ModuleRegistry'
+        tags:
+          - { name: routing.loader }
+
+    App\Core\Module\ModuleTwigConfigurator:
+        arguments:
+            $registry: '@App\Core\Module\ModuleRegistry'
+            $twigLoader: '@twig.loader.native_filesystem'
+        tags:
+            - { name: kernel.event_subscriber }
+
     # add more service definitions when explicit configuration is needed
     # please note that last definitions always *replace* previous ones
